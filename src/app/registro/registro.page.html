@@ -1,0 +1,127 @@
+<<ion-header class="ion-no-border">
+  <ion-toolbar class="header-toolbar">
+    <div class="header-content">
+      <ion-icon name="clipboard-outline" class="header-icon"></ion-icon>
+      <div class="header-text">
+        <ion-title>Sistema de Registro</ion-title>
+        <span class="student-name">Karla Isabel Tutillo Cedeño</span>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<<ion-content>
+  
+  <div class="form-wrapper">
+    <div class="form-box">
+      
+      <div class="form-header">
+        <div class="header-badge">
+          <ion-icon name="school-outline" class="badge-icon"></ion-icon>
+        </div>
+        <h1>Registro de Estudiante</h1>
+        <p class="header-desc">Complete todos los campos requeridos</p>
+      </div>
+
+      <form [formGroup]="formulario" (ngSubmit)="registrar()">
+
+        <div class="input-group">
+          <ion-label class="input-label">
+            <ion-icon name="person-outline" class="label-icon"></ion-icon>
+            Nombre Completo
+          </ion-label>
+          <ion-item class="custom-input" lines="none">
+            <ion-input
+              type="text"
+              formControlName="nombreCompleto"
+              placeholder="Ingrese su nombre completo">
+            </ion-input>
+          </ion-item>
+          <div class="error-box" *ngIf="formulario.get('nombreCompleto')?.touched && formulario.get('nombreCompleto')?.invalid">
+            <ion-icon name="alert-circle-outline" class="error-ion-icon"></ion-icon>
+            <span>El nombre es obligatorio</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <ion-label class="input-label">
+            <ion-icon name="mail-outline" class="label-icon"></ion-icon>
+            Correo Institucional
+          </ion-label>
+          <ion-item class="custom-input" lines="none">
+            <ion-input
+              type="email"
+              formControlName="correo"
+              placeholder="ejemplo@universidad.edu.ec">
+            </ion-input>
+          </ion-item>
+          <div class="error-box" *ngIf="formulario.get('correo')?.touched && formulario.get('correo')?.errors?.['required']">
+            <ion-icon name="alert-circle-outline" class="error-ion-icon"></ion-icon>
+            <span>El correo es obligatorio</span>
+          </div>
+          <div class="error-box" *ngIf="formulario.get('correo')?.touched && formulario.get('correo')?.errors?.['email']">
+            <ion-icon name="alert-circle-outline" class="error-ion-icon"></ion-icon>
+            <span>Formato de correo invalido</span>
+          </div>
+          <div class="error-box" *ngIf="formulario.get('correo')?.touched && formulario.get('correo')?.errors?.['correoInvalido']">
+            <ion-icon name="alert-circle-outline" class="error-ion-icon"></ion-icon>
+            <span>Debe terminar en @universidad.edu.ec</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <ion-label class="input-label">
+            <ion-icon name="school-outline" class="label-icon"></ion-icon>
+            Carrera
+          </ion-label>
+          <ion-item class="custom-input" lines="none">
+            <ion-select formControlName="carrera" placeholder="Seleccione una carrera" interface="popover">
+              <ion-select-option *ngFor="let carrera of carreras" [value]="carrera">
+                {{ carrera }}
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+          <div class="error-box" *ngIf="formulario.get('carrera')?.touched && formulario.get('carrera')?.invalid">
+            <ion-icon name="alert-circle-outline" class="error-ion-icon"></ion-icon>
+            <span>La carrera es obligatoria</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <ion-label class="input-label">
+            <ion-icon name="calendar-outline" class="label-icon"></ion-icon>
+            Semestre
+          </ion-label>
+          <ion-item class="custom-input" lines="none">
+            <ion-input
+              type="number"
+              formControlName="semestre"
+              placeholder="1 - 10"
+              min="1"
+              max="10">
+            </ion-input>
+          </ion-item>
+          <div class="error-box" *ngIf="formulario.get('semestre')?.touched && formulario.get('semestre')?.errors?.['required']">
+            <ion-icon name="alert-circle-outline" class="error-ion-icon"></ion-icon>
+            <span>El semestre es obligatorio</span>
+          </div>
+          <div class="error-box" *ngIf="formulario.get('semestre')?.touched && (formulario.get('semestre')?.errors?.['min'] || formulario.get('semestre')?.errors?.['max'])">
+            <ion-icon name="alert-circle-outline" class="error-ion-icon"></ion-icon>
+            <span>El semestre debe ser entre 1 y 10</span>
+          </div>
+        </div>
+
+        <ion-button
+          expand="block"
+          type="submit"
+          [disabled]="formulario.invalid"
+          class="btn-registrar">
+          <ion-icon name="save-outline" slot="start"></ion-icon>
+          REGISTRAR ESTUDIANTE
+        </ion-button>
+
+      </form>
+    </div>
+  </div>
+
+</ion-content>
